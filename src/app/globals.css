@@ -24,3 +24,40 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Custom animations cho hiệu ứng từ tính */
+@keyframes magnetPull {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(0.8) rotate(180deg);
+  }
+  100% {
+    transform: scale(0.5) rotate(360deg);
+  }
+}
+
+@keyframes magnetGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.8))
+      drop-shadow(0 0 60px rgba(255, 255, 255, 0.6));
+  }
+}
+
+.magnet-active {
+  animation: magnetGlow 2s ease-in-out infinite;
+}
+
+.element-attracted {
+  animation: magnetPull 3s ease-out forwards;
+}
+
+/* Tailwind custom duration */
+.duration-3000 {
+  transition-duration: 3000ms;
+}
