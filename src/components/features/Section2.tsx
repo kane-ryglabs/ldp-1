@@ -17,7 +17,7 @@ const Section2: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col items-center justify-around space-y-10 h-screen w-full relative snap-start bg-gradient-to-br from-gray-800 via-black to-gray-900">
+    <div className="flex flex-col items-center justify-around space-y-10 h-screen w-full relative snap-start">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-green-500/5 via-transparent to-transparent"></div>
 

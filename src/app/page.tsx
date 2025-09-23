@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react';
 import Section1 from "@/components/features/Section1";
 import Section2 from "@/components/features/Section2";
 import { useSmoothScroll } from "./useSmoothScroll";
+import StarField from '@/components/ui/StarField';
 
 // Lazy load heavy components
 const Section3 = lazy(() => import("@/components/features/Section3"));
@@ -14,6 +15,7 @@ export default function Home() {
 
   return (
     <div className="font-sans min-h-screen w-full overflow-x-hidden">
+      <StarField />
       <Section1 />
       <Section2 />
       <Suspense fallback={
