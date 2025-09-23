@@ -27,7 +27,7 @@ export function useSmoothScroll() {
             const scrollY = window.pageYOffset;
             const sectionHeight = window.innerHeight;
             const initialSection = Math.round(scrollY / sectionHeight);
-            const clampedSection = Math.max(0, Math.min(initialSection, 1)); // 0-1 sections
+            const clampedSection = Math.max(0, Math.min(initialSection, 3)); // 0-3 sections
 
             setCurrentSection(clampedSection);
             currentSectionRef.current = clampedSection;
@@ -84,7 +84,7 @@ export function useSmoothScroll() {
     };
 
     const scrollToNext = () => {
-        const maxSections = 2; // Tổng số section
+        const maxSections = 4; // Tổng số section
         const nextSection = Math.min(currentSectionRef.current + 1, maxSections - 1);
         console.log(`ScrollToNext: from ${currentSectionRef.current} to ${nextSection}`);
         scrollToSection(nextSection);
@@ -179,10 +179,10 @@ export function useSmoothScroll() {
             const scrollY = window.pageYOffset;
             const sectionHeight = window.innerHeight;
             const newSection = Math.round(scrollY / sectionHeight);
-            const clampedSection = Math.max(0, Math.min(newSection, 1));
+            const clampedSection = Math.max(0, Math.min(newSection, 3));
 
             // Chỉ update nếu section thực sự thay đổi và trong phạm vi hợp lệ
-            if (clampedSection !== currentSection && clampedSection >= 0 && clampedSection < 2) {
+            if (clampedSection !== currentSection && clampedSection >= 0 && clampedSection < 4) {
                 console.log(`Section changed from ${currentSection} to ${clampedSection}`);
                 setCurrentSection(clampedSection);
                 currentSectionRef.current = clampedSection;
