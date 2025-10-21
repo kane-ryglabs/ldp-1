@@ -8,12 +8,12 @@ import BackBtn from '../ui/BackBtn';
 
 const Section2: React.FC = () => {
   const imageUrls = [
-    '/img/IMG_1.png',
-    '/img/IMG_2.png',
-    '/img/IMG_3.png',
-    '/img/IMG_4.png',
-    '/img/IMG_5.png',
-    '/img/IMG_6.png',
+    '/4.jpg',
+    '/5.jpg',
+    '/6.jpg',
+    '/7.jpg',
+    '/8.jpg',
+    '/9.jpg',
   ];
 
   return (

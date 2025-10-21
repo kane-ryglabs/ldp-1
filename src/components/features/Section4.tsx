@@ -21,6 +21,7 @@ interface Paddle {
 
 const Section4: React.FC = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const ballImageRef = useRef<HTMLImageElement | null>(null);
     const [gameState, setGameState] = useState<'menu' | 'playing' | 'gameOver'>('menu');
     const [playerScore, setPlayerScore] = useState(0);
     const [aiScore, setAiScore] = useState(0);
@@ -30,10 +31,26 @@ const Section4: React.FC = () => {
     const [playerPaddle, setPlayerPaddle] = useState<Paddle>({ x: 50, y: 250, width: 20, height: 100 });
     const [aiPaddle, setAiPaddle] = useState<Paddle>({ x: 730, y: 250, width: 20, height: 100 });
     const [keys, setKeys] = useState<{ [key: string]: boolean }>({});
+    const [ballImageSrc, setBallImageSrc] = useState<string>('');
     const animationRef = useRef<number | undefined>(undefined);
 
     const canvasWidth = 800;
     const canvasHeight = 600;
+    const ballSize = 40; // Kích thước ảnh bóng
+
+    // Danh sách ảnh bóng
+    const ballImages = ['/MEME (31).png', '/MEME (32).png', '/MEME (33).png'];
+
+    // Load ảnh bóng khi được chọn
+    useEffect(() => {
+        if (ballImageSrc) {
+            const img = new window.Image();
+            img.src = ballImageSrc;
+            img.onload = () => {
+                ballImageRef.current = img;
+            };
+        }
+    }, [ballImageSrc]);
 
     // Xử lý phím
     useEffect(() => {
@@ -203,11 +220,22 @@ const Section4: React.FC = () => {
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Vẽ bóng
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(ball.x, ball.y, 5, 0, Math.PI * 2);
-        ctx.fill();
+        // Vẽ bóng (bằng ảnh)
+        if (ballImageRef.current) {
+            ctx.drawImage(
+                ballImageRef.current,
+                ball.x - ballSize / 2,
+                ball.y - ballSize / 2,
+                ballSize,
+                ballSize
+            );
+        } else {
+            // Vẽ bóng mặc định nếu ảnh chưa load
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+        }
 
         // Vẽ paddle người chơi
         ctx.fillStyle = '#fff';
@@ -230,6 +258,10 @@ const Section4: React.FC = () => {
     }, [ball, playerPaddle, aiPaddle, playerScore, aiScore, timeLeft]);
 
     const startGame = () => {
+        // Chọn ngẫu nhiên 1 trong 3 ảnh bóng
+        const randomIndex = Math.floor(Math.random() * ballImages.length);
+        setBallImageSrc(ballImages[randomIndex]);
+
         setGameState('playing');
         setPlayerScore(0);
         setAiScore(0);
@@ -247,12 +279,30 @@ const Section4: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center h-screen w-full relative snap-start bg-black">
-            <Image src="/img/Megnet.png" alt="imgStick" width={150} height={300} className='absolute top-10 right-20' />
-            <LogoBtn className='absolute top-10 left-20' />
-            <BackBtn className='absolute top-30 left-20' />
+        <div className="flex flex-col items-center justify-center h-screen w-full relative snap-start bg-black overflow-hidden">
+            {/* Tia sáng bay qua */}
+            <div className="absolute inset-0 pointer-events-none">
+                {[...Array(15)].map((_, i) => (
+                    <div
+                        key={i}
+                        className="absolute h-[2px] bg-gradient-to-r from-transparent via-white to-transparent opacity-30"
+                        style={{
+                            width: `${Math.random() * 200 + 100}px`,
+                            top: `${Math.random() * 100}%`,
+                            left: `-${Math.random() * 200 + 100}px`,
+                            animation: `shootingStar ${Math.random() * 3 + 2}s linear infinite`,
+                            animationDelay: `${Math.random() * 5}s`,
+                            transform: `rotate(${Math.random() * 30 - 15}deg)`,
+                        }}
+                    />
+                ))}
+            </div>
 
-            <div className="flex flex-col items-center space-y-6">
+            <Image src="/img/Megnet.png" alt="imgStick" width={150} height={300} className='absolute top-10 right-20 z-10' />
+            <LogoBtn className='absolute top-10 left-20 z-10' />
+            <BackBtn className='absolute top-30 left-20 z-10' />
+
+            <div className="flex flex-col items-center space-y-6 relative z-10">
                 <h1 className="text-white text-4xl font-bold mb-4">Ping Pong Game</h1>
 
                 {gameState === 'menu' && (

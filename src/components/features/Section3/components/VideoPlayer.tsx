@@ -135,12 +135,57 @@ const StreamerCameraFeed: React.FC<StreamerCameraFeedProps> = memo(({
 StreamerCameraFeed.displayName = 'StreamerCameraFeed';
 
 const VideoPlayer: React.FC<VideoPlayerProps> = memo(({ streamId, streamerFeed, className }) => {
+    const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    // Danh sách các video MP4 có sẵn
+    const videoList = [
+        '/1-1.mp4',
+        '/3-1.mp4',
+        '/4-1.mp4',
+        '/5-1.mp4',
+        '/6-1.mp4',
+        '/6-1(1).mp4',
+        '/0929-1.mp4'
+    ];
+
+    // Random video khi component mount và khi video kết thúc
+    const getRandomVideo = () => {
+        const randomIndex = Math.floor(Math.random() * videoList.length);
+        setCurrentVideoIndex(randomIndex);
+    };
+
+    // Khởi tạo random video khi component mount
+    useEffect(() => {
+        getRandomVideo();
+    }, []);
+
+    // Xử lý khi video kết thúc - random video tiếp theo
+    const handleVideoEnd = () => {
+        getRandomVideo();
+    };
+
     return (
         <div className={`relative h-full bg-black flex items-center justify-center ${className}`}>
-            {/* Placeholder for live screenshare */}
-            <div className="text-center">
-                <p className="text-white text-lg mb-2">Streamer Live Screenshare</p>
-                <p className="text-gray-400 text-sm">Stream ID: {streamId}</p>
+            {/* Video player với random video - giới hạn chiều cao 50vh */}
+            <video
+                ref={videoRef}
+                key={currentVideoIndex}
+                className="w-full h-[50vh] object-cover"
+                autoPlay
+                muted
+                loop={false}
+                onEnded={handleVideoEnd}
+                playsInline
+            >
+                <source src={videoList[currentVideoIndex]} type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+
+            {/* Overlay thông tin stream */}
+            <div className="absolute top-4 left-4 text-white z-10">
+                <p className="text-lg font-bold">Dog Wif Livestream</p>
+                <p className="text-sm text-gray-300">Stream ID: {streamId}</p>
             </div>
 
             {streamerFeed && (
